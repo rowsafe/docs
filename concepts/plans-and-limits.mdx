@@ -1,6 +1,6 @@
 ---
 title: Plans and limits
-description: Every plan has every feature; plans differ only in how much you protect and keep.
+description: Free on servers you run, with every feature; paid plans add room for logs, restores, safe copies and Ask.
 ---
 
 | Plan | Price |
@@ -9,7 +9,7 @@ description: Every plan has every feature; plans differ only in how much you pro
 | Pro | $39 per month |
 | Business | $149 per month |
 
-**No plan gates a feature.** Rewind, Proof, Pulse, Guard and the audit log are in every plan. [Pricing](/pricing).
+**No plan gates a feature, and servers you run are free.** Rewind, Proof, Pulse, Guard and the audit log are in every plan. Paid plans raise the usage limits below. [Pricing](/pricing).
 
 - USD per organization, billed monthly through Polar (merchant of record). Cancel any time.
 - Your own bucket is billed by its provider, not Rowsafe.
@@ -18,8 +18,8 @@ description: Every plan has every feature; plans differ only in how much you pro
 
 | | Free | Pro | Business |
 |---|---|---|---|
-| Servers (hosts) | 1 | 5 | 25 |
-| Databases | 3 | 25 | 200 |
+| Servers (hosts) | 25 | 25 | 100 |
+| Databases | 200 | 200 | 1,000 |
 | Rows brought back in one [Rewind](/docs/guides/restore#bring-back-rows) run | 1 million | 10 million | 50 million |
 | [Safe copies](/docs/guides/safe-copies) at once, across the organization | 1 | 5 | 20 |
 | [Logs](/docs/guides/logs#busy-logs-retention-and-limits) kept for | 7 days | 30 days | 90 days |
@@ -27,6 +27,7 @@ description: Every plan has every feature; plans differ only in how much you pro
 | [Ask Rowsafe](/docs/guides/ask#plans-and-your-own-ai-key) built-in questions per month | none: use your own AI provider key, or your own AI through MCP | 500 | 3,000 |
 | [Rowsafe Storage](/docs/guides/rowsafe-storage) | 10 GB | 250 GB | 2 TB |
 
+- More than 100 servers? [Contact us](mailto:hello@rowsafe.sh).
 - A **database** is one server instance (for PostgreSQL, a cluster) with every database inside it.
 - With your own AI key, Ask Rowsafe has no monthly limit; your provider bills you.
 - Rowsafe Storage is optional. Your [own bucket](/docs/guides/storage) has no Rowsafe limit.
@@ -52,7 +53,7 @@ Over the limit, nothing changes; bring back fewer tables at a time. For now the 
 Adding a host or database over the limit fails with:
 
 ```text
-Your free plan allows 1 host. Upgrade to add more.
+Your free plan allows 25 hosts. Upgrade to add more.
 ```
 
 Lowering your plan never deletes anything. It only stops you adding more.

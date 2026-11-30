@@ -38,6 +38,24 @@ A Mac blocks a file downloaded with a browser the first time ("cannot be verifie
 
 Log in with `rowsafe login`.
 
+### Install with apt
+
+On Debian and Ubuntu (Intel/AMD and ARM), apt can install the CLI from Rowsafe's signed repository and keep it up to date:
+
+```sh
+sudo install -d -m 0755 /etc/apt/keyrings
+sudo curl -fsSL https://releases.rowsafe.sh/apt/rowsafe.gpg -o /etc/apt/keyrings/rowsafe.gpg
+echo "deb [signed-by=/etc/apt/keyrings/rowsafe.gpg] https://releases.rowsafe.sh/apt stable main" | sudo tee /etc/apt/sources.list.d/rowsafe.list
+sudo apt update && sudo apt install rowsafe
+```
+
+The package holds the `rowsafe` CLI and the agent installer of the same release.
+
+- **Update**: `sudo apt update && sudo apt upgrade`.
+- **Protect a database on this server**: `rowsafe login`, then `rowsafe hosts add`: it runs the installer from the package instead of downloading it. `sudo sh /usr/share/rowsafe/install.sh` runs it yourself, the same as `curl -fsSL https://rowsafe.sh | sudo sh`.
+- **The agent isn't updated by apt**: it [updates itself](/docs/guides/agent-updates) from signed releases, with a check and an automatic rollback.
+- **Uninstall**: `sudo apt remove rowsafe` removes the CLI only (the agent stays; [uninstall it](/docs/guides/agent-updates#uninstall) on its own). To remove the repository too: `sudo rm /etc/apt/sources.list.d/rowsafe.list /etc/apt/keyrings/rowsafe.gpg`.
+
 ## Help
 
 ```sh

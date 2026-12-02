@@ -52,6 +52,26 @@ Heartbeat every 30 seconds. Silent for **5 minutes** raises the critical `agent_
 
 Why it's offline: [Agent offline](/docs/troubleshooting#agent-offline).
 
+## A copy on another machine
+
+A server's disk copied and started on another machine (a disk image, a snapshot, a cloned virtual machine) still has the agent's identity. If both ran, both would send their changes into the same backups and break the history you restore from. So the agent remembers the machine it was set up on, and a copy **pauses** instead:
+
+- The copy runs no backups, Proof or other tasks, and sends no changes to storage. Its PostgreSQL keeps them on its own disk, so nothing is lost.
+- The original carries on as before.
+- You get the critical `server_copy` alert, and the server's page says a copy started and from which address. A person needs to decide what the copy is: the server's new home, a separate server, or one to remove. Until then it stays paused. To sort it out now, ask Support in the dashboard.
+
+How the agent knows the machine: the cloud provider's instance ID, the firmware's system ID, or, for an agent inside a container, the container's ID. A new IP address on the same machine is not a new machine.
+
+<Callout type="warn">
+Limits:
+
+- **Docker sidecar agents** only notice a copy through the cloud's instance ID: a copy on a machine without one isn't detected.
+- Servers set up before this check read the firmware's system ID only after you run the installer again. Until then they rely on the cloud's instance ID.
+- Containers that share their host's firmware (LXC, for example) are only told apart by the cloud's instance ID.
+- Both the original and the copy need an agent with this check.
+- After PostgreSQL starts, it waits up to 5 minutes for the agent to confirm the machine before it sends changes to storage.
+</Callout>
+
 ## Updates
 
 On servers the agent **updates itself** with signed releases, tests the new version and rolls back on failure. In Docker, change the image tag. [Updating the agent](/docs/guides/agent-updates).

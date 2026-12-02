@@ -69,7 +69,7 @@ Limits:
 - Servers set up before this check read the firmware's system ID only after you run the installer again. Until then they rely on the cloud's instance ID.
 - Containers that share their host's firmware (LXC, for example) are only told apart by the cloud's instance ID.
 - Both the original and the copy need an agent with this check.
-- After PostgreSQL starts, it waits up to 5 minutes for the agent to confirm the machine before it sends changes to storage.
+- After the server boots, PostgreSQL waits up to 5 minutes for the agent to confirm the machine before it sends changes to storage.
 </Callout>
 
 ## Updates

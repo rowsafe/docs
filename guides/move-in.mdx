@@ -223,7 +223,7 @@ From ElastiCache, MemoryDB, Upstash, Redis Cloud, Azure Cache for Redis, Digital
 
 ## How your password is handled
 
-- Your browser (or the CLI) seals the connection string for a key the agent made for this move (ECDH P-256, HKDF-SHA256, AES-256-GCM). Rowsafe relays only ciphertext and deletes it once delivered.
+- Your browser (or the CLI) seals the connection string for a key the agent made for this move (ECDH P-256 and post-quantum ML-KEM-768, HKDF-SHA256, AES-256-GCM). Rowsafe relays only ciphertext and deletes it once delivered.
 - On your server, it's in a file only the agent and PostgreSQL can read (`/var/lib/rowsafe/migrate/<id>/`, mode 0600). Never on a command line, in a log, or in your backups. **I'm done with it** and **Cancel** delete it.
 - The new login's password is made on your server. Its connection string is sealed to your browser, kept at most 30 minutes, and shown once.
 

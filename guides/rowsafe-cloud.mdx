@@ -12,7 +12,7 @@ No cloud account? **Rowsafe Cloud** creates a database server for you in **Rowsa
 It's the same server as [Create a server for me](/docs/guides/create-a-server), except Rowsafe holds the cloud account and bills you.
 
 <Callout title="What Rowsafe can and can't reach">
-  We don't log in to your server, and backups are encrypted on it with a passphrase only you have. Because we hold the cloud account, we could reach its disk. To rule that out, [create the server in your own cloud account](/docs/guides/create-a-server).
+  We don't log in to your server, and backups are encrypted on it with a passphrase made there. We keep a sealed [recovery copy](#your-backup-passphrase) of it unless you turn that off. Because we hold the cloud account, we could reach its disk. To rule that out, [create the server in your own cloud account](/docs/guides/create-a-server).
 </Callout>
 
 ## Create a Rowsafe Cloud server
@@ -342,9 +342,18 @@ curl -H "Authorization: Bearer $MEILISEARCH_KEY" https://x7kq2mfa3pzd.cloud.rows
 
 Deleting the server removes its name for good. After [Take it with you](#take-it-with-you), apps connect to your own server's address. Servers in your own cloud account get no Rowsafe name.
 
-## Your passphrase, only yours
+## Your backup passphrase
 
-Backups are encrypted with a passphrase made **on the server**. You save a copy through your browser, encrypted end to end. Rowsafe never has it, so without it nobody can restore your backups. The dashboard keeps asking until you confirm you saved it.
+Backups are encrypted with a passphrase made **on the server**. Save a copy through your browser (copy it or download it as a file), encrypted end to end. The dashboard keeps asking until you confirm you saved it, by typing its last 4 characters.
+
+**Recovery copy.** Because Rowsafe runs these servers, it also keeps a copy of the passphrase, so a lost server's backups can still be restored even if your copy is gone:
+
+- The server encrypts the passphrase to a Rowsafe recovery key. Rowsafe's database holds only that ciphertext; the key is kept apart from it.
+- It's refreshed every week while the server is online.
+- If the server is lost, **Show passphrase** opens the recovery copy and shows it to you the usual way, encrypted to your browser. Each time is audited.
+- It's on by default for servers created from December 4, 2026, and off for older ones. Owners and admins turn it on or off on the server's page. Turning it off deletes Rowsafe's copy: then only you have the passphrase, and without it nobody can restore your backups.
+
+Rowsafe could open the recovery copy, so with it on, Rowsafe could decrypt your backups. If you need that ruled out, turn it off. Servers on your own machines and in your own cloud account never have a recovery copy.
 
 ## Change the size
 

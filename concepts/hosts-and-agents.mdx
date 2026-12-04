@@ -52,6 +52,27 @@ Heartbeat every 30 seconds. Silent for **5 minutes** raises the critical `agent_
 
 Why it's offline: [Agent offline](/docs/troubleshooting#agent-offline).
 
+## A copy on another machine
+
+A server's disk copied and started on another machine (a disk image, a snapshot, a cloned virtual machine) still has the agent's identity. If both ran, both would send their changes into the same backups and break the history you restore from. So the agent remembers the machine it runs on, and Rowsafe watches for two machines answering as one server.
+
+- **Upgrading the same machine** changes nothing: a resize, a reboot, a new IP address, an OS or PostgreSQL upgrade.
+- **Moving to a new machine**: turn the old one off, then start the new one from its snapshot. A few minutes after the old one went quiet, the new one carries on with the same backups. Until then it sends nothing to storage; PostgreSQL keeps its changes on disk, so nothing is lost.
+- **Both running at once**: the copy pauses. It runs no backups, Proof or other tasks and sends nothing to storage, while the original carries on as before. You get the critical `server_copy` alert with both machines' addresses, and the server's page says so. Turn the copy off, or, if you're moving, turn the original off: the copy then carries on a few minutes later.
+
+How the agent knows its machine: the cloud provider's instance ID, the firmware's system ID, or, for an agent inside a container, the container's ID. The strongest one both sides have decides, so a resize that changes the others is still the same machine.
+
+<Callout type="warn">
+Limits:
+
+- **Older agents** can't tell their machine. Rowsafe still notices two machines taking turns with one server's identity (two addresses or boots alternating) and alerts, but it can't pause the copy: update the agent or turn the copy off.
+- **Docker sidecar agents** only tell machines apart by the cloud's instance ID.
+- Servers set up before this check read the firmware's system ID only after you run the installer again.
+- Containers that share their host's firmware (LXC, for example) are only told apart by the cloud's instance ID.
+- **Without an account** there is no one to ask whether the original still runs: a server started on another machine carries on. Never run both.
+- After the server boots, PostgreSQL waits up to 5 minutes for the agent to confirm the machine before it sends changes to storage.
+</Callout>
+
 ## Updates
 
 On servers the agent **updates itself** with signed releases, tests the new version and rolls back on failure. In Docker, change the image tag. [Updating the agent](/docs/guides/agent-updates).

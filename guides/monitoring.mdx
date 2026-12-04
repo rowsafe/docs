@@ -281,6 +281,7 @@ Rules are checked every 30 seconds. An alert fires once its condition has held f
 | `wal_archiving_failing` | critical | | 10m | Archiving keeps failing. Point-in-time recovery stops at the last archived segment, and `pg_wal` grows. |
 | `postgres_unreachable` | critical | | 5m | The agent is up but can't query PostgreSQL. |
 | `agent_offline` | critical | 5 minutes | 1m | No heartbeat from the agent. |
+| `server_copy` | critical | | | Two machines run as one server at once (a [copy](/docs/concepts/hosts-and-agents#a-copy-on-another-machine) beside the original); the copy's backups are paused. |
 | `restore_point_unconfirmed` | warning | | 15m | A Mark was written but archiving hasn't moved past it. |
 | `awaiting_restart` | warning | 24 hours | | A plan was applied, but PostgreSQL wasn't restarted. |
 | `disk_free_low` | warning | 15% | 5m | Free disk on the data directory's filesystem below the threshold. |

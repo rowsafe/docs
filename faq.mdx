@@ -140,7 +140,7 @@ On [Rowsafe Cloud](/docs/guides/rowsafe-cloud#your-backup-passphrase), Rowsafe k
 </Accordion>
 <Accordion title="Are my backups safe from quantum computers?">
 
-Yes. They are encrypted with AES-256, which quantum computers don't break, and the agent's connections use post-quantum key exchange (X25519MLKEM768). [Encryption](/docs/security#encryption).
+Yes. They are encrypted with AES-256, which quantum computers don't break, the agent's connections use post-quantum key exchange (X25519MLKEM768), and secrets Rowsafe relays end to end (passwords, the passphrase, standby handoffs) are sealed with ML-KEM-768 too. [Encryption](/docs/security#encryption).
 
 </Accordion>
 <Accordion title="What happens if Rowsafe is down?">

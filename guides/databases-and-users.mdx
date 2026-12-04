@@ -74,7 +74,7 @@ Add `--on NAME` to pick the server. See the [CLI reference](/docs/reference/cli#
 
 ## How passwords stay private
 
-Rowsafe never sees the passwords it creates. The agent on your server makes the password and encrypts it to a one-time key in your browser (ECDH P-256, AES-256-GCM). Rowsafe relays it once and deletes it. PostgreSQL stores only a SCRAM verifier, so it isn't in any log.
+Rowsafe never sees the passwords it creates. The agent on your server makes the password and encrypts it to a one-time key in your browser (ECDH P-256 and post-quantum ML-KEM-768, AES-256-GCM). Rowsafe relays it once and deletes it. PostgreSQL stores only a SCRAM verifier, so it isn't in any log.
 
 ## A database for an AI agent's app
 

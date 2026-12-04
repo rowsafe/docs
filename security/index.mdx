@@ -139,6 +139,8 @@ They **could not**:
 - The passphrase and the bucket keys live **only on your server**, in `/etc/rowsafe/agent.env` and the generated pgBackRest configuration, both mode 0600 and owned by `postgres`. Anyone who can become `postgres` can already read the database itself.
 - Rowsafe can't recover a lost passphrase. Keep it in your secret manager.
 - All traffic between the agent, the CLI and Rowsafe uses HTTPS.
+- **Quantum computers.** The backups use AES-256 with a long random passphrase, which stays safe against quantum computers: the best known quantum attack only halves its strength, and AES-256 stays on NIST's and the NSA's lists for the quantum era. Post-quantum cryptography replaces public-key algorithms (RSA, elliptic curves), which backups don't depend on.
+- **In transit**, the agent and the CLI use the hybrid post-quantum key exchange X25519MLKEM768 (TLS 1.3) with Rowsafe, release downloads, Cloudflare R2, Amazon S3 and Google Cloud Storage. PostgreSQL backups are uploaded by pgBackRest with your server's OpenSSL, which uses it from OpenSSL 3.5. Either way, what crosses the network is already encrypted.
 
 ## Servers Rowsafe creates
 

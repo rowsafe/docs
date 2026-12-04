@@ -136,6 +136,11 @@ Limits: bringing back rows needs a primary key; a whole rewind in Docker needs t
 Nobody can restore those backups, Rowsafe included. Store it in your secret manager and a second place before the first backup.
 
 </Accordion>
+<Accordion title="Are my backups safe from quantum computers?">
+
+Yes. They are encrypted with AES-256, which quantum computers don't break, and the agent's connections use post-quantum key exchange (X25519MLKEM768). [Encryption](/docs/security#encryption).
+
+</Accordion>
 <Accordion title="What happens if Rowsafe is down?">
 
 PostgreSQL keeps archiving to your bucket, so restore to any second still works. Backups, Proof and alerts resume when it's back.

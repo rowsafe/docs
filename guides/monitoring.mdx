@@ -280,7 +280,9 @@ Rules are checked every 30 seconds. An alert fires once its condition has held f
 | `drill_overdue` | warning | 8 days | 15m | No Proof passed in the threshold. |
 | `wal_archiving_failing` | critical | | 10m | Archiving keeps failing. Point-in-time recovery stops at the last archived segment, and `pg_wal` grows. |
 | `postgres_unreachable` | critical | | 5m | The agent is up but can't query PostgreSQL. |
-| `agent_offline` | critical | 5 minutes | 1m | No heartbeat from the agent. |
+| `agent_offline` | critical | 5 minutes | 1m | No heartbeat from the agent. When the server's cloud slows it down for traffic, the alert says so. |
+| `traffic_allowance` | warning | 80% | 1m | A server Rowsafe created has used this share of its monthly traffic, and past it the cloud slows it down or the extra is billed. |
+| `traffic_slowed` | critical | | 1m | The cloud slows the server down because it used its traffic for the month (LightNode). Rowsafe may stop hearing from it. |
 | `restore_point_unconfirmed` | warning | | 15m | A Mark was written but archiving hasn't moved past it. |
 | `awaiting_restart` | warning | 24 hours | | A plan was applied, but PostgreSQL wasn't restarted. |
 | `disk_free_low` | warning | 15% | 5m | Free disk on the data directory's filesystem below the threshold. |

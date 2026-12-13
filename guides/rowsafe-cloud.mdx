@@ -266,7 +266,9 @@ Outbound traffic included each month. Inbound is free, and backups never count.
 
 A [standby](#with-a-standby) has its own allowance, and what it receives from the primary never counts. The dashboard shows each server's traffic. Extra traffic is invoiced with the hours.
 
-Rowsafe warns you at 80% of the allowance. LightNode counts all traffic, backups included, and some regions include more than this table. Past it, LightNode slows the server down until next month: Rowsafe's team is told and brings it back to full speed.
+Rowsafe warns you at 80% of the allowance. LightNode counts all traffic, backups included, and some regions include more than this table. Past it, LightNode slows the server down until next month.
+
+From 80%, **Move to a fresh server** on the server's page moves the database to a new server of the same size, with its own allowance. Rowsafe saves a Mark, copies the database onto the new server, switches over (writes pause for a few seconds, nothing is lost) and deletes the old server. The new one takes its name, and apps keep connecting to the same address. Do it before the slowdown: a slowed server may stop reporting, and then Rowsafe's team brings it back. A server with a standby doesn't need it: switch over to the standby.
 
 ## Connect your app
 

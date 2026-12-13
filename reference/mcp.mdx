@@ -10,7 +10,7 @@ Rowsafe's [MCP](https://modelcontextprotocol.io) server lets AI assistants read 
 | `rowsafe mcp` | stdio, on your machine | The CLI's login, or `ROWSAFE_API_KEY` | Off by default. `--allow-restore-points` or `--allow-writes`. |
 | `https://api.rowsafe.sh/mcp` | Streamable HTTP | **Sign in with Rowsafe** (OAuth), or `Authorization: Bearer rsk_...` | API keys: always listed (a read-only key can't use them). Signed-in apps: `create_restore_point` with **Save Marks**; write tools, `request_change`, the change tools and `create_app_database` with **Act for you**. |
 
-ChatGPT, Claude, Cursor, VS Code, Codex or Windsurf: see [Connect AI apps](/docs/guides/connect-ai-apps).
+For Claude chat, [add Rowsafe from the Claude directory](https://claude.ai/directory/rowsafe). For other apps and permission details, see [Connect AI apps](/docs/guides/connect-ai-apps).
 
 ## Set up
 
@@ -23,7 +23,7 @@ Run `rowsafe login` first, then pick a mode:
 # Read-only
 claude mcp add rowsafe -- rowsafe mcp
 
-# Read-only, plus Marks (what the Claude Code plugin uses)
+# Read-only, plus Marks
 claude mcp add rowsafe -- rowsafe mcp --allow-restore-points
 
 # Also backups, Proof, checks, schedules, and changes to production as you
@@ -38,7 +38,9 @@ claude mcp add --scope user rowsafe -e ROWSAFE_API_KEY=rsk_... -- rowsafe mcp
 </Tab>
 <Tab value="Claude Desktop">
 
-Edit the config (**Settings**, **Developer**, **Edit Config**): `~/Library/Application Support/Claude/claude_desktop_config.json` on macOS, `%APPDATA%\Claude\claude_desktop_config.json` on Windows.
+[Connect Rowsafe in Claude](https://claude.ai/directory/rowsafe) and sign in with Rowsafe. This works without an API key or a local installation.
+
+To run the server locally instead, edit the config (**Settings**, **Developer**, **Edit Config**): `~/Library/Application Support/Claude/claude_desktop_config.json` on macOS, `%APPDATA%\Claude\claude_desktop_config.json` on Windows.
 
 ```json title="claude_desktop_config.json"
 {
@@ -57,8 +59,6 @@ Edit the config (**Settings**, **Developer**, **Edit Config**): `~/Library/Appli
 - Use the absolute path (`which rowsafe`): Desktop ignores your shell's `PATH`.
 - Add `"--allow-restore-points"` or `"--allow-writes"` to `args` for write tools.
 - Restart Claude Desktop.
-
-Or, with no key or local binary: **Settings**, **Connectors**, **Add custom connector**, `https://api.rowsafe.sh/mcp`, and sign in with Rowsafe ([Connect AI apps](/docs/guides/connect-ai-apps)).
 
 </Tab>
 <Tab value="Remote endpoint">

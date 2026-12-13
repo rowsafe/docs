@@ -1,6 +1,6 @@
 ---
 title: Connect AI apps
-description: Add Rowsafe to ChatGPT, Claude, Cursor, VS Code, Codex or Windsurf by signing in once, with no API key.
+description: Add Rowsafe to ChatGPT, Claude, Grok Build, VS Code or Codex by signing in once, with no API key.
 ---
 
 Ask your AI app "Are my databases backed up?" or "What should I fix first?", and let coding agents save a [Mark](/docs/concepts/restore-points) before risky changes.
@@ -40,7 +40,7 @@ Older apps show **Can't make changes yet** in **Settings → Connected apps**. T
 
 ## Set it up
 
-<Tabs items={["ChatGPT", "Claude", "Cursor", "VS Code", "Codex", "Windsurf"]}>
+<Tabs items={["ChatGPT", "Claude", "Grok Build", "VS Code", "Codex"]}>
 <Tab value="ChatGPT">
 
 1. In ChatGPT, open **Settings**, **Apps & Connectors**, **Advanced settings**, and turn on **Developer mode**. It needs a paid plan; in a Business or Enterprise workspace an admin may need to allow it.
@@ -72,9 +72,9 @@ claude mcp add --transport http rowsafe https://api.rowsafe.sh/mcp
 Then run `/mcp` in Claude Code and choose **Authenticate**.
 
 </Tab>
-<Tab value="Cursor">
+<Tab value="Grok Build">
 
-1. In the Rowsafe dashboard, open **Ask your AI**, **Cursor**, and click **Add to Cursor**. Or add it to `~/.cursor/mcp.json`:
+1. In the Rowsafe dashboard, open **Ask your AI**, **Grok Build**, and click **Add to Grok Build**. It opens the Grok Build desktop app (formerly Cursor). Or add it to `~/.cursor/mcp.json`:
 
    ```json title="~/.cursor/mcp.json"
    {
@@ -84,7 +84,7 @@ Then run `/mcp` in Claude Code and choose **Authenticate**.
    }
    ```
 
-2. In **Cursor Settings**, **MCP**, click **Needs login** next to Rowsafe.
+2. In Grok Build, open **Customize → MCPs**, select **Rowsafe** and follow the sign-in prompts.
 3. Sign in with Rowsafe and click **Allow**.
 
 </Tab>
@@ -114,22 +114,6 @@ codex mcp login rowsafe
 Your browser opens Rowsafe: sign in and click **Allow**.
 
 </Tab>
-<Tab value="Windsurf">
-
-1. In the Cascade panel, open the **…** menu, then **MCP servers** and **View raw config**.
-2. Add Rowsafe inside `mcpServers`, save and refresh:
-
-   ```json title="mcp_config.json"
-   {
-     "mcpServers": {
-       "rowsafe": { "serverUrl": "https://api.rowsafe.sh/mcp" }
-     }
-   }
-   ```
-
-3. Sign in with Rowsafe and click **Allow**.
-
-</Tab>
 </Tabs>
 
 Any other app that supports remote MCP servers with OAuth works the same way: give it the URL.
@@ -147,7 +131,7 @@ Rowsafe also disconnects an app when the person who allowed it is removed, leave
 ## How it stays safe
 
 - **You approve every app** on a Rowsafe page, in your own browser. It shows the app's name, whether Rowsafe could verify it (ChatGPT and Claude Code show **Verified: chatgpt.com** and similar; others are **not verified**), where you'll return to, and a warning when the app runs on your own computer.
-- **Sign-ins go only to known apps.** Rowsafe sends approvals only to the published callback addresses of ChatGPT, Claude, VS Code and Cursor, and to `localhost`. A link someone sends you can't route your approval to their website, and only the browser that started a sign-in can finish it.
+- **Sign-ins go only to known apps.** Rowsafe sends approvals only to the published callback addresses of ChatGPT, Claude, VS Code and Grok Build, and to `localhost`. A link someone sends you can't route your approval to their website, and only the browser that started a sign-in can finish it.
 - **Short-lived tokens, for MCP only:** a one-hour access token for `https://api.rowsafe.sh/mcp` and a single-use refresh token. Rowsafe stores only their hashes.
 - **Never more than you ticked, or more than you.** Without **Act for you**, the app never sees the tools that run backups, make copies or change production, and the API refuses them. With it, Rowsafe checks your role at every change, with the dashboard's own checks and Marks ([safety nets](/docs/guides/agent-autonomy#safety-nets-that-stay-on)).
 

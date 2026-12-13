@@ -149,11 +149,11 @@ Its limits:
 ### Migrations and AI agents
 
 - **`rowsafe mcp shop`** offers `check_migration`: agents check a migration's SQL before they run it. Read-only, it only reads the SQL; with `--allow-writes` it may use the temporary copy.
-- **The [guard hook](/docs/guides/ai-agents#the-guard-hook)** (`rowsafe guard`, in the Claude Code and Codex plugins): before a destructive command on the project's database (saved with `rowsafe use`, or `DATABASE_URL` in the environment or `.env`), it checks the command's SQL, read-only, and tells the agent there is no restore point to go back to, so the agent asks you first and suggests a backup.
+- **The [guard hook](/docs/guides/ai-agents#the-guard-hook)** (`rowsafe guard`, in the Codex plugin): before a destructive command on the project's database (saved with `rowsafe use`, or `DATABASE_URL` in the environment or `.env`), it checks the command's SQL, read-only, and tells the agent there is no restore point to go back to, so the agent asks you first and suggests a backup.
 
 ## For AI agents
 
-The [Claude Code and Codex plugins](/docs/guides/ai-agents) include a `rowsafe-health` skill that runs these commands for you. For MCP tools instead, add the CLI's local server:
+The [Codex plugin](/docs/guides/ai-agents) includes a `rowsafe-health` skill that runs these commands for you (the Claude Code plugin needs sign-in). For MCP tools instead, add the CLI's local server:
 
 ```sh
 claude mcp add rowsafe-db -- rowsafe mcp "postgres://user@host:5432/dbname"   # Claude Code

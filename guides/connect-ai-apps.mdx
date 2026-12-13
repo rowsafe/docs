@@ -3,7 +3,11 @@ title: Connect AI apps
 description: Add Rowsafe to ChatGPT, Claude, Cursor, VS Code, Codex or Windsurf by signing in once, with no API key.
 ---
 
-Ask your AI app "Are my databases backed up?" or "What should I fix first?", and let coding agents save a [Mark](/docs/concepts/restore-points) before risky changes. Apps connect to:
+Ask your AI app "Are my databases backed up?" or "What should I fix first?", and let coding agents save a [Mark](/docs/concepts/restore-points) before risky changes.
+
+Using Claude? [Open Rowsafe in the Claude directory](https://claude.ai/directory/rowsafe) and connect your account.
+
+If your app asks for a server address, copy the URL below.
 
 ```text
 https://api.rowsafe.sh/mcp
@@ -49,19 +53,23 @@ Rowsafe isn't in ChatGPT's app directory yet, so it's added this way.
 </Tab>
 <Tab value="Claude">
 
-**claude.ai, Claude Desktop and mobile:**
+**Claude chat (claude.ai, Claude Desktop and mobile)**
 
-1. Open **Settings**, **Connectors**, and click **Add custom connector**.
-2. Name it **Rowsafe** and paste `https://api.rowsafe.sh/mcp`. On a Team or Enterprise plan, an owner adds it once for the organization; then everyone connects it for themselves.
-3. Click **Connect**, sign in with Rowsafe and click **Allow**.
+1. Open [Rowsafe in the Claude directory](https://claude.ai/directory/rowsafe) and add the connector.
+2. Choose **Connect** if prompted. Sign in with Rowsafe, pick your organization and review the permissions. Leave **Save Marks** and **Act for you** off for read-only access.
+3. Click **Allow**, then ask Claude: "Which of my databases have a recent backup but no passing restore test?"
 
-**Claude Code:**
+On a Team or Enterprise plan, an owner may need to add Rowsafe for the organization first. For manual setup, open **Settings → Connectors → Add custom connector**, name it **Rowsafe** and enter `https://api.rowsafe.sh/mcp`.
+
+**Claude Code**
+
+The [Rowsafe plugin](/docs/guides/ai-agents#set-it-up) connects to the same hosted MCP server and adds three skills: health checks, migration safety and setting up a new database. It doesn't include the guard hook. To add only the MCP server, run:
 
 ```sh
 claude mcp add --transport http rowsafe https://api.rowsafe.sh/mcp
 ```
 
-Then run `/mcp` in Claude Code and choose **Authenticate**. For Marks saved automatically before migrations, add the [Rowsafe plugin](/docs/guides/ai-agents) too.
+Then run `/mcp` in Claude Code and choose **Authenticate**.
 
 </Tab>
 <Tab value="Cursor">

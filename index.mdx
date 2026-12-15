@@ -1,53 +1,57 @@
 ---
-title: Introduction
-description: Backups, restore to any second, a weekly restore test and monitoring for the databases on your own servers.
+title: Welcome
+description: Databases that back themselves up, test their own restores and tell you what to fix. On our cloud, your cloud account or your own server.
 ---
 
-Rowsafe protects the databases you already run, on your own servers or in Docker. You keep your database where it is.
+Rowsafe runs your databases like a careful database admin would. It backs up every change, checks every week that a restore works, watches their health and gives you a button for each fix.
 
-- **Backs up** every change, encrypted on your server, to your own bucket.
-- **Restores** to any second, in one click.
-- **Proves** every week that your backups restore.
-- **Watches** your database and fixes problems with one click.
-
-## Start here
+## Pick where your database runs
 
 <Cards>
-  <Card title="1. Quickstart" href="/docs/quickstart">
-    Protect your first database with one command. About 10 minutes.
+  <Card title="On Rowsafe Cloud" href="/docs/guides/rowsafe-cloud">
+    We create the server and run it. Billed by the hour, with a free 7-day trial.
   </Card>
-  <Card title="2. What Rowsafe does for you" href="/docs/what-rowsafe-does">
-    What runs by itself, and what you do on a bad day.
+  <Card title="In your cloud account" href="/docs/guides/create-a-server">
+    A server in your Hetzner, AWS, DigitalOcean or other account, created for you.
   </Card>
-  <Card title="3. Your first restore" href="/docs/first-restore">
-    Delete rows on purpose, then get them back.
+  <Card title="On your own server" href="/docs/quickstart">
+    Already running a database? One command protects it. About 10 minutes.
   </Card>
-  <Card title="4. Glossary" href="/docs/glossary">
-    Every word on these pages, in plain words.
+  <Card title="Moving from somewhere else" href="/docs/guides/move-in">
+    From RDS, Supabase, Neon, Atlas and others.
   </Card>
 </Cards>
 
-## What you get
+## What it does for you
 
 <Cards>
-  <Card title="Rewind" href="/docs/guides/restore">
-    Restore to any second or to a Mark. Bring back deleted rows, or rewind the whole database.
+  <Card title="Go back to any second" href="/docs/guides/restore">
+    Get deleted rows back, or a whole copy from before a mistake. In-place restores can be undone for 7 days.
   </Card>
-  <Card title="Proof" href="/docs/concepts/restore-drills">
-    Every week, Rowsafe restores a copy of your database and checks it.
+  <Card title="A restore test every week" href="/docs/concepts/restore-drills">
+    Rowsafe restores a copy each week and checks it, so you know the backups work.
   </Card>
-  <Card title="Pulse" href="/docs/guides/monitoring">
-    A health score, one-click fixes, a weekly email, and alerts to email, Slack, Teams, PagerDuty and more.
+  <Card title="Health and one-click fixes" href="/docs/guides/monitoring">
+    A health score, alerts where you want them, and a button for each fix.
   </Card>
-  <Card title="Guard" href="/docs/guides/ai-agents">
-    A safety net for AI coding agents: a Mark before every risky change.
+  <Card title="Safe with AI agents" href="/docs/guides/ai-agents">
+    Your AI app can check your databases, with a restore point saved before risky changes.
   </Card>
 </Cards>
+
+The dashboard uses these plain words. In older pages and the CLI you may still see the product names: **Rewind** (going back), **Marks** (restore points), **Proof** (the weekly restore test), **Pulse** (health) and **Guard** (AI agents). The [Glossary](/docs/glossary) has every word.
+
+## Safety first
+
+- **Nothing restarts on its own.** A restart waits for your click.
+- **Your data stays yours.** Backups are encrypted on the server, with a key Rowsafe never sees.
+- **The weekly test can't touch production.** It runs on a scratch copy.
+- **Signed releases.** The agent only runs releases signed by Rowsafe and rolls back a bad update.
 
 ## How it works
 
 ```text
-You: dashboard, CLI, AI agents
+You: dashboard, CLI, AI apps
         │ HTTPS
         ▼
 ┌─────────────────────────┐
@@ -64,11 +68,7 @@ You: dashboard, CLI, AI agents
 Your bucket (or Rowsafe Storage)
 ```
 
-1. A small open-source **agent** runs next to your database. It only makes outbound requests.
-2. It encrypts backups **on your server** and sends them to **your bucket** (or [Rowsafe Storage](/docs/guides/rowsafe-storage)). Rowsafe never sees your data, keys or passphrase.
-3. The **Rowsafe service** schedules the work, keeps the history and alerts you.
-
-More: [How Rowsafe works](/docs/concepts/how-it-works).
+A small open-source **agent** runs next to each database and only makes outbound requests. It encrypts backups on the server before they leave it. More: [How Rowsafe works](/docs/concepts/how-it-works).
 
 ## Supported databases
 
@@ -85,80 +85,4 @@ More: [How Rowsafe works](/docs/concepts/how-it-works).
 | Qdrant | 1.13 and newer (one node) | Snapshot every 15 min | [Qdrant](/docs/guides/qdrant) |
 | Meilisearch | 1.12 and newer (not Docker yet) | Snapshot every 15 min | [Meilisearch](/docs/guides/meilisearch) |
 
-Runs on Debian 12/13 and Ubuntu 22.04/24.04, and in Docker. Each guide lists that database's limits. The short version:
-
-- **PostgreSQL, MySQL, MariaDB, MongoDB, ClickHouse:** every feature. MongoDB skips pooling (its drivers pool).
-- **Redis and Valkey:** no pooling or migration previews. Not Redis Cluster or Sentinel.
-- **SQLite:** no server, so no restart, standby, pooling, server updates, logs or tuning.
-- **Search engines:** snapshots, Marks, Proof, Rewind and Pulse. No standby, pooling, tuning or logs.
-
-## Safety first
-
-- **Never restarts your database on its own.** A restart waits for your click. ([Rowsafe Cloud](/docs/guides/rowsafe-cloud#updates-and-maintenance) servers also use a maintenance window you control.)
-- **Shows what will change, in plain words,** before anything changes.
-- **Proof is isolated.** The weekly restore test runs on a scratch copy and can't touch production.
-- **Your secrets stay on your server.** Backups are encrypted before they leave it.
-- **Signed releases.** The agent only runs releases signed by Rowsafe and rolls back a bad update.
-
-## Every feature
-
-### Rewind: get data back
-
-- [Restore a database](/docs/guides/restore): any second or a Mark. Bring back rows, or rewind it all, with undo.
-- [Back up files](/docs/guides/files): uploads and other folders, restored to the same moment.
-- [Find the moment](/docs/guides/find-the-moment): the exact second rows were deleted.
-- [Marks](/docs/concepts/restore-points): name a moment before a risky change.
-- [Backups and recovery](/docs/concepts/backups-and-recovery): what's kept and how far back you can go.
-
-### Proof: know your backups restore
-
-- [Proof](/docs/concepts/restore-drills): a weekly restore test on a scratch copy.
-- [Protection status](/docs/concepts/protection-status): could this database be restored right now?
-
-### Pulse: health and speed
-
-- [Monitoring and alerts](/docs/guides/monitoring): health score, **Apply fix**, alerts, slow queries.
-- [Security check](/docs/guides/security): who can reach your database, fixed in one click.
-- [Logs](/docs/guides/logs): your database's log, with values removed on your server.
-- [Tuning](/docs/guides/tuning): settings sized for your server, in one click.
-- [Recommendations](/docs/guides/recommendations): what will bite later, and indexes tested on a copy.
-- [Ask Rowsafe](/docs/guides/ask): ask about your databases in plain words.
-
-### Guard: AI agents and deploys
-
-- [Guard for AI agents](/docs/guides/ai-agents): a Mark before risky changes.
-- [How AI agents act](/docs/guides/agent-autonomy): as the person who connected them.
-- [Connect AI apps](/docs/guides/connect-ai-apps): Claude, ChatGPT, Grok Build, VS Code, Codex.
-- [A Mark before every deploy](/docs/guides/deploys): one step in your CI.
-- [Preview a migration](/docs/guides/preview-migrations): run it on a fresh copy first.
-- [Safe copies](/docs/guides/safe-copies): a masked copy for developers and AI agents.
-
-### Run your database
-
-- [Updates and upgrades](/docs/guides/updates): minor updates in one click, major upgrades after a rehearsal.
-- [Standby and failover](/docs/guides/standby): a second server in sync.
-- [Fork a database](/docs/guides/fork): a new copy from any second.
-- [Connection pooling](/docs/guides/connection-pooling): PgBouncer, ProxySQL or chproxy.
-- [Move to a new server](/docs/guides/move): about a minute of downtime.
-- [Databases and users](/docs/guides/databases-and-users): passwords only you see.
-- [Permissions](/docs/guides/permissions): what Rowsafe may do on each server, set by root.
-- [Teams and API keys](/docs/guides/teams): roles, keys and the audit log.
-- [Agent updates](/docs/guides/agent-updates): signed updates, and how to uninstall.
-
-### Set up
-
-- [Backup storage](/docs/guides/storage): Cloudflare R2, Backblaze B2, Amazon S3 or any S3-compatible bucket.
-- [Rowsafe Storage](/docs/guides/rowsafe-storage): a bucket run by Rowsafe.
-- [A second copy](/docs/guides/second-copy): your backups at a second provider.
-- [Adopt a production database](/docs/guides/adopt): the careful setup for a server that matters.
-- [Create a server for me](/docs/guides/create-a-server): in your own cloud account.
-- [Rowsafe Cloud](/docs/guides/rowsafe-cloud): no cloud account? A server in ours.
-- [Move in](/docs/guides/move-in): from RDS, Supabase, Neon, Atlas and others.
-- [Plans and limits](/docs/concepts/plans-and-limits): every plan has every feature.
-
-### How it works underneath
-
-- [How Rowsafe works](/docs/concepts/how-it-works)
-- [Hosts and agents](/docs/concepts/hosts-and-agents)
-- How backups work for [PostgreSQL](/docs/concepts/postgresql), [MySQL and MariaDB](/docs/concepts/mysql), [Redis and Valkey](/docs/concepts/redis), [SQLite](/docs/concepts/sqlite)
-- [Security model](/docs/security)
+Servers run Debian 12/13 or Ubuntu 22.04/24.04, or Docker. Each guide lists that database's limits. Rowsafe Cloud offers PostgreSQL, MySQL, MariaDB, Valkey, ClickHouse, OpenSearch, Qdrant and Meilisearch.

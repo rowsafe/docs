@@ -129,6 +129,7 @@ An owner or admin approves each app in the dashboard, for one organization; the 
 | Tool | Access | What it does |
 |---|---|---|
 | `fleet_health` | read | Every problem in the fleet, worst first, with the next step. |
+| `get_started` | read | How to connect a first (or another) database: the one command for a server you run (approved in your browser, nothing secret in the chat), a new Rowsafe Cloud server with the free trial when your team still has it, or moving a database in. An empty `fleet_health` or `list_databases` points here. |
 | `get_org` | read | Plan, limits, usage, and the AI agents setting `agent_autonomy`: `level` (`act`, default, or `budget`), `budget_cents` (`null`: none), `unlimited`, `spend_cents` (agents' servers' monthly cost now), `remaining_cents`, `set_by`, `acting_as` (this agent's person) and `asks_first` (this app or key can't change anything until its person lets it act). Its text says who the agent acts as and what Rowsafe refuses. |
 | `list_hosts` | read | Hosts: online or not, agent version, update channel and state. |
 | `list_databases` | read | Databases with a health summary. |
@@ -243,7 +244,7 @@ The actions `request_change` can make:
 - **Always refused.** `create_standby`, `rebuild_standby`, `move_database` and `fork_database`: a person compares the server's key in the dashboard or CLI. A destructive action with no backup yet (the agent can `run_backup` and retry). Where Proof runs is a dashboard setting agents can't change.
 - **Within a budget.** `create_cloud_server` runs on the owner's behalf, plus `create_app_database`, `cloud_firewall` and `clone_to_new_server` on servers created this way; everything else runs as the agent's person. [When Rowsafe refuses](/docs/guides/agent-autonomy#when-rowsafe-refuses).
 
-Two prompts: `incident_triage` checks the fleet, reads the evidence behind each problem, and proposes next steps without changing anything. `fix_what_pulse_found` lists a database's fixable findings, lets you pick, and files each with `request_change`.
+Three prompts: `get_started` (**Connect my first database**) asks where your database is and walks you through connecting it. `incident_triage` checks the fleet, reads the evidence behind each problem, and proposes next steps without changing anything. `fix_what_pulse_found` lists a database's fixable findings, lets you pick, and files each with `request_change`.
 
 <Accordions>
 <Accordion title="Tool parameters">

@@ -5,7 +5,7 @@ description: Add Rowsafe to ChatGPT, Claude, Grok Build, VS Code or Codex by sig
 
 Ask your AI app "Are my databases backed up?" or "What should I fix first?", and let coding agents save a [Mark](/docs/concepts/restore-points) before risky changes.
 
-Using Claude? [Open Rowsafe in the Claude directory](https://claude.ai/directory/rowsafe) and connect your account.
+Using ChatGPT or Claude? Open Rowsafe [in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6abee84f16fc8191b2981831f737ab92) or [in the Claude directory](https://claude.ai/directory/rowsafe) and connect your account.
 
 If your app asks for a server address, copy the URL below.
 
@@ -43,12 +43,11 @@ Older apps show **Can't make changes yet** in **Settings → Connected apps**. T
 <Tabs items={["ChatGPT", "Claude", "Grok Build", "VS Code", "Codex"]}>
 <Tab value="ChatGPT">
 
-1. In ChatGPT, open **Settings**, **Apps & Connectors**, **Advanced settings**, and turn on **Developer mode**. It needs a paid plan; in a Business or Enterprise workspace an admin may need to allow it.
-2. Click **Create**. Name it **Rowsafe**, paste `https://api.rowsafe.sh/mcp`, and choose **OAuth**.
-3. Sign in with Rowsafe and click **Allow**.
-4. In a new chat, click **+**, pick Rowsafe, and ask away.
+1. Open [Rowsafe in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6abee84f16fc8191b2981831f737ab92). The publisher shown is **Adraa Labs**, the company behind Rowsafe.
+2. Click **Connect**. Sign in with Rowsafe, pick your organization and review the permissions. Leave **Save Marks** and **Act for you** off for read-only access.
+3. Click **Allow**, then **Try in chat**, and ask: "Which of my databases have a recent backup but no passing restore test?"
 
-Rowsafe isn't in ChatGPT's app directory yet, so it's added this way.
+In a Business or Enterprise workspace, an admin may need to allow Rowsafe first.
 
 </Tab>
 <Tab value="Claude">
@@ -130,7 +129,7 @@ Rowsafe also disconnects an app when the person who allowed it is removed, leave
 
 ## How it stays safe
 
-- **You approve every app** on a Rowsafe page, in your own browser. It shows the app's name, whether Rowsafe could verify it (ChatGPT and Claude Code show **Verified: chatgpt.com** and similar; others are **not verified**), where you'll return to, and a warning when the app runs on your own computer.
+- **You approve every app** on a Rowsafe page, in your own browser. It shows the name the app gives itself, the domain you'll return to after **Allow** (such as `chatgpt.com` or `claude.ai`), and a warning when the app runs on your own computer. Any app can pick its name, so check the return domain: it should match the app you started from. If it doesn't, don't click **Allow**.
 - **Sign-ins go only to known apps.** Rowsafe sends approvals only to the published callback addresses of ChatGPT, Claude, VS Code and Grok Build, and to `localhost`. A link someone sends you can't route your approval to their website, and only the browser that started a sign-in can finish it.
 - **Short-lived tokens, for MCP only:** a one-hour access token for `https://api.rowsafe.sh/mcp` and a single-use refresh token. Rowsafe stores only their hashes.
 - **Never more than you ticked, or more than you.** Without **Act for you**, the app never sees the tools that run backups, make copies or change production, and the API refuses them. With it, Rowsafe checks your role at every change, with the dashboard's own checks and Marks ([safety nets](/docs/guides/agent-autonomy#safety-nets-that-stay-on)).

@@ -97,6 +97,8 @@ There's no "download your backups" button: they're encrypted with your passphras
 
 ## Good to know
 
+- Agents in Docker can use it too: [Use Rowsafe Storage](/docs/guides/docker#use-rowsafe-storage).
+- If a server is lost, another server of your organization on Rowsafe Storage, with the same passphrase, can restore [its databases](/docs/guides/restore#server-lost-restore-to-another-server) and [its own folders](/docs/guides/files#the-server-is-lost).
 - A removed database with "keep archiving" on keeps writing WAL here until you turn archiving off. Those files go with the rest after 30 days.
 - Rowsafe Storage comes with Rowsafe's hosted service.
 - A [second copy](/docs/guides/second-copy) always goes to your own bucket, alongside Rowsafe Storage.

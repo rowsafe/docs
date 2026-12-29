@@ -150,6 +150,65 @@ rowsafe hosts list                     # db-1
 - With a bind mount, mount the same host directory at the same path in both services.
 - Keep the `rowsafe-state` volume: it holds the host's identity and configuration. Lose it and you enroll again with a new token.
 
+### Use Rowsafe Storage
+
+The container needs no bucket of its own: with [Rowsafe Storage](/docs/guides/rowsafe-storage), leave out the four `ROWSAFE_REPO_S3_*` lines. The settings are then:
+
+```sh title="rowsafe-agent.env"
+ROWSAFE_ENROLL_TOKEN=rse_...        # first start only; delete it afterwards
+ROWSAFE_STORAGE=rowsafe
+ROWSAFE_REPO_CIPHER_PASS=...        # make one, and save it first
+```
+
+The agent fetches temporary access when it enrolls and renews it by itself. It's kept in the `rowsafe-state` volume. Check it with `docker compose exec rowsafe-agent rowsafe-agent storage test --wait 60s`.
+
+Only the agent container needs a network. PostgreSQL can have none (`network_mode: none`): the two talk over the shared socket and spool volumes.
+
+### Run as another user
+
+The agent must run as the same user as PostgreSQL. If your PostgreSQL container runs as a user of its own, like `user: "10002:10002"`, give the agent the same one. This needs the agent image 0.11.1 or newer.
+
+Docker gives new volumes to the image's own user, so hand them over once, and mount them with `nocopy` so Docker doesn't take them back while they're empty:
+
+```yaml title="compose.yml"
+services:
+  postgres:
+    user: "10002:10002"
+    volumes:
+      - pgsocket:/var/run/postgresql:nocopy
+      - rowsafe-spool:/rowsafe-spool:nocopy
+      # and your data volume, as before
+
+  rowsafe-agent:
+    user: "10002:10002"
+    volumes:
+      - pgsocket:/var/run/postgresql:nocopy
+      - rowsafe-spool:/rowsafe-spool:nocopy
+      - rowsafe-state:/var/lib/rowsafe:nocopy
+      # and your data volume, as before, read-only
+
+  rowsafe-volumes:                  # run once: docker compose run --rm rowsafe-volumes
+    image: ghcr.io/rowsafe/agent:pg17
+    profiles: [setup]
+    user: "0:0"
+    network_mode: none
+    entrypoint: ["chown", "10002:10002", "/v/socket", "/v/spool", "/v/state"]
+    volumes:
+      - pgsocket:/v/socket:nocopy
+      - rowsafe-spool:/v/spool:nocopy
+      - rowsafe-state:/v/state:nocopy
+```
+
+Run `docker compose run --rm rowsafe-volumes` before the first `docker compose up -d`. With the [container control service](#let-rowsafe-restart-the-container), also set `ROWSAFE_CONTROL_ALLOW_UIDS: "10002"` on it.
+
+### Next to an agent installed on the server
+
+A server that already runs Rowsafe the usual way (systemd) can also run agent containers. Each has its own enrollment token, passphrase and storage, and they don't touch each other. To Rowsafe they are **separate servers**: each has its own page and counts toward your plan's servers.
+
+- Give the container its own `hostname:`. Two servers with one name can only be told apart by their ID.
+- Use a new enrollment token, and never copy `/var/lib/rowsafe` or the state volume from one to the other: that is one server running twice, and Rowsafe pauses one.
+- Protect each database in one of them only.
+
 ## Adopt
 
 In the dashboard: **Databases**, then **Add database**. Or with the CLI:
@@ -346,7 +405,8 @@ The agent checks its environment at startup and names the fix:
 |---|---|
 | `refusing to run as root` | Set `user: "999:999"` (or `"70:70"` for Alpine images). |
 | `PostgreSQL's socket directory /var/run/postgresql is owned by uid 70, but the agent runs as uid 999` | Alpine image: use the agent's `-alpine` tag and `user: "70:70"`. |
-| `the agent runs as uid N, which has no user in this image` | Use the agent tag that matches your postgres image flavour. |
+| `the agent runs as uid N, which has no user in this image` | Use the agent tag that matches your postgres image flavour. If PostgreSQL runs as a user of its own, update the agent image ([Run as another user](#run-as-another-user)). |
+| `the agent's state volume ... belongs to uid 999, but the agent runs as uid N` | Give the volumes to that user once ([Run as another user](#run-as-another-user)). |
 | `the WAL spool /rowsafe-spool is missing` | Mount the spool volume in both services. |
 | `the WAL spool ... is owned by uid 0` | Another container created the volume first. Recreate it while empty, or `chown 999:999` it. |
 | `PostgreSQL's data directory ... is not visible in the agent container` | Mount the data volume at the same path in both services (for 18+, at `/var/lib/postgresql`). |

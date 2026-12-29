@@ -144,6 +144,23 @@ Any folder or Docker volume on a server, with or without a database on it: app f
 
 Root allows reading and putting files back the same way ([below](#permissions-on-the-server)). Rowsafe doesn't snapshot whole servers or disks.
 
+**Alerts:** **Server folders not backed up** (no new snapshot for 2 hours, or for three in a row if you snapshot less often) and **Server folders restore test failed** ([alert rules](/docs/guides/monitoring#alert-rules)).
+
+### The server is lost
+
+Its folders can be restored onto another server, from your bucket or from [Rowsafe Storage](/docs/guides/rowsafe-storage):
+
+1. **Have another server ready** with the **same storage** and the **same passphrase** as the lost one. On a new server, run the install command, pick the same storage, then **Use my own passphrase**.
+2. Open the **lost server's** page, then **Files**, and click **Restore to another server**. Pick the folder, the moment, the server, and the folder to put the files in.
+3. The result says how many files came back, and where they are.
+
+- Files already on that server are never overwritten.
+- If the folder doesn't exist there, or Rowsafe may not write into it, the files wait in `/var/lib/rowsafe/files-restored/<id>` on that server ([where the files go](#where-the-files-go)).
+- They belong to the agent's user, or to the folder's owner when the files helper puts them back. To keep every file's own owner, [restore by hand](#restore-by-hand) as root.
+- The new server's Rowsafe agent must be 0.11.1 or newer.
+- Your AI agent can do it too, once you agree: ask it to restore the lost server's folder onto the new server ([MCP reference](/docs/reference/mcp)).
+- **Don't remove the lost server from Rowsafe first.** Its list of folders goes with it. The snapshots stay in the storage, and restoring by hand still works.
+
 <Accordions>
 <Accordion title="With the CLI">
 
@@ -216,3 +233,27 @@ restic restore <snapshot>:/srv/app/storage/app --target /tmp/restored --include 
 ```
 
 Replace `app` with the database's name in Rowsafe (for a server's own folders, the server's ID, in both places) and the path with your folder. Add `-o s3.region=auto` for R2 and `-o s3.bucket-lookup=path` for path-style stores.
+
+The server's ID starts with `host_`: it's in the address of the server's page, and `rowsafe hosts list` shows it.
+
+<Accordions>
+<Accordion title="On Rowsafe Storage">
+
+There are no keys to look up: use the temporary access of any server of your organization on Rowsafe Storage. A new server gets it a minute after the install. It has restic too, in `/usr/local/lib/rowsafe/restic`. As root on that server:
+
+```sh
+f=/var/lib/rowsafe/storage-credentials.json
+v() { sed -n "s/.*\"$1\": *\"\([^\"]*\)\".*/\1/p" "$f"; }
+LOST=host_...                      # the lost server's ID
+export AWS_ACCESS_KEY_ID="$(v access_key_id)" AWS_SECRET_ACCESS_KEY="$(v secret_access_key)" AWS_SESSION_TOKEN="$(v session_token)"
+export RESTIC_REPOSITORY="s3:https://$(v endpoint)/$(v bucket)$(v path_prefix)/$LOST/files"
+read -rs PASSPHRASE                # the lost server's passphrase
+export RESTIC_PASSWORD=$(printf 'rowsafe-files-v1:%s' "$LOST" | openssl dgst -sha256 -hmac "$PASSPHRASE" -r | cut -d' ' -f1)
+/usr/local/lib/rowsafe/restic -o s3.region=auto -o s3.bucket-lookup=path snapshots --tag rowsafe
+/usr/local/lib/rowsafe/restic -o s3.region=auto -o s3.bucket-lookup=path restore latest:/srv/app/config --path /srv/app/config --target /srv/app/config
+```
+
+The two servers' passphrases may differ here: only the lost server's opens its files.
+
+</Accordion>
+</Accordions>

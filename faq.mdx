@@ -128,7 +128,32 @@ About two weeks by default (2 full backups kept). Change it in the database's se
 
 Yes, in one click on the **Rewind** tab: **restore a copy** and bring back rows while production runs, or **rewind the whole database** (undo for 7 days). [Restore a database](/docs/guides/restore).
 
-Limits: bringing back rows needs a primary key; a whole rewind in Docker needs the [container control service](/docs/guides/docker#let-rowsafe-restart-the-container); a lost server is restored by hand with pgBackRest.
+Limits: bringing back rows needs a primary key; a whole rewind in Docker needs the [container control service](/docs/guides/docker#let-rowsafe-restart-the-container).
+
+</Accordion>
+<Accordion title="What if I lose the whole server?">
+
+Set up another server with the same storage and passphrase. Its [databases](/docs/guides/restore#server-lost-restore-to-another-server) and [its own folders](/docs/guides/files#the-server-is-lost) are then restored onto it from the dashboard, from your bucket or from Rowsafe Storage.
+
+</Accordion>
+<Accordion title="Am I told when files stop being backed up?">
+
+Yes, for folders that go with a database and for a server's own folders: an alert after 2 hours without a snapshot, and one when the weekly restore test fails. [Alert rules](/docs/guides/monitoring#alert-rules).
+
+</Accordion>
+<Accordion title="Can the agent container use Rowsafe Storage?">
+
+Yes: `ROWSAFE_STORAGE=rowsafe` and a passphrase, no bucket settings. [Use Rowsafe Storage in Docker](/docs/guides/docker#use-rowsafe-storage).
+
+</Accordion>
+<Accordion title="Can an agent container run on a server that already has the agent?">
+
+Yes, with its own enrollment token and passphrase. They are two servers to Rowsafe. [Next to an agent installed on the server](/docs/guides/docker#next-to-an-agent-installed-on-the-server).
+
+</Accordion>
+<Accordion title="Can the agent container run as my own user, like 10002?">
+
+Yes, the same user as your PostgreSQL container. [Run as another user](/docs/guides/docker#run-as-another-user).
 
 </Accordion>
 <Accordion title="What if I lose the encryption passphrase?">

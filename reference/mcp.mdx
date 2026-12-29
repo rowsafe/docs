@@ -192,6 +192,7 @@ An owner or admin approves each app in the dashboard, for one organization; the 
 | `plan_adoption` | write | Register a database on a host and make a read-only plan, or plan again. Turning backups on is a change (`request_change` `turn_on_backups`). |
 | `ack_alert` | write | Acknowledge a firing alert: no more repeats. |
 | `dismiss_recommendation` | write | Set a recommendation aside with a reason, or bring it back (`undo`). |
+| `suggest_feature` | write | Tell the people who make Rowsafe about a feature you needed and it doesn't have. Only after you agreed to the text; it goes privately to Rowsafe, and anything that looks like a password or key is refused. |
 | `run_index_check` | write | Look for missing indexes now, tested on a copy on the database's server. |
 | `check_upgrade` | write | Read-only preflight for a major upgrade: blockers and possible modes. |
 | `rehearse_upgrade` | write | Upgrade a throwaway copy, check it, measure downtime, delete it. A passed rehearsal allows the real upgrade. |
@@ -278,6 +279,7 @@ Three prompts: `get_started` (**Connect my first database**) asks where your dat
 | `backup_files` | `database` or `server`, `folders`, `mark`, `check`, `wait_seconds` |
 | `ack_alert` | `alert_id` (required) |
 | `dismiss_recommendation` | `database` and `id` (required), `reason` (`not_relevant`, `intended`, `later`, `wrong`), `note`, `undo` |
+| `suggest_feature` | `title`, `missing` and `user_agreed` (required), `goal`, `workaround`, `area`, `engine` |
 | `preview_migration` | `database` and `sql` (required; SQL, or plain mongosh calls for MongoDB), `db` (the database inside the server, if several), `label`, `wait_seconds` |
 | `get_preview` | `id`, or `database` for its recent previews |
 | `create_safe_copy` | `database` (required), `allow_from` (addresses or ranges; default the caller's), `listen` (`private`, `public` or a server address), `hours` (1 to 168, default 24), `db` |

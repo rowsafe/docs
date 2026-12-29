@@ -158,6 +158,7 @@ Its folders can be restored onto another server, from your bucket or from [Rowsa
 - If the folder doesn't exist there, or Rowsafe may not write into it, the files wait in `/var/lib/rowsafe/files-restored/<id>` on that server ([where the files go](#where-the-files-go)).
 - They belong to the agent's user, or to the folder's owner when the files helper puts them back. To keep every file's own owner, [restore by hand](#restore-by-hand) as root.
 - The new server's Rowsafe agent must be 0.11.1 or newer.
+- Your AI agent can do it too, once you agree: ask it to restore the lost server's folder onto the new server ([MCP reference](/docs/reference/mcp)).
 - **Don't remove the lost server from Rowsafe first.** Its list of folders goes with it. The snapshots stay in the storage, and restoring by hand still works.
 
 <Accordions>

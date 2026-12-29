@@ -139,7 +139,7 @@ An owner or admin approves each app in the dashboard, for one organization; the 
 | `list_tasks` | read | Tasks, filtered by database, status and type. |
 | `get_task` | read | One task: result, end of its log, next step. |
 | `backup_storage` | read | Backup size per bucket, estimated monthly cost, and whether a [second copy](/docs/guides/second-copy) exists and is current. |
-| `files_status` | read | Folders backed up with a database, or with `server`, with a server itself: status, last snapshot, size, how far back; with `at`, the files backup nearest that time. |
+| `files_status` | read | Folders backed up with a database, or with `server`, with a server itself: status, last snapshot, size, how far back; with `at`, the files backup nearest that time. For a server, also which other servers its folders can be restored onto. |
 
 ### Pulse: health and monitoring
 
@@ -240,7 +240,7 @@ The actions `request_change` can make:
 - **Extensions.** `manage_databases_users` turning on `vector`, `postgis` or `timescaledb` installs the package first where root allowed PostgreSQL updates. `timescaledb` needs `restart: true` in `params` unless already loaded: Rowsafe saves a Mark, then restarts PostgreSQL once (apps disconnect for a few seconds); the agent tells you first. [Extensions](/docs/guides/databases-and-users#pgvector-postgis-and-timescaledb).
 - **Restart later.** `restart` takes `params.at`: a time (RFC 3339, up to 30 days ahead) or `"window"` for a Rowsafe Cloud server's next maintenance window. [Restart now or later](/docs/guides/monitoring#restart-now-or-later).
 - **A lost server.** `restore_elsewhere` restores a database whose server has been silent 10 minutes onto another server with the same storage and passphrase (`name`, `host_id`, and `at` or `mark`; neither: the latest point). `retire_database` then removes the old one (`confirm`: its name); its backups are kept. [Server lost](/docs/guides/restore#server-lost-restore-to-another-server).
-- **A server's files.** `restore_server_files` and `undo_server_files_restore` take `host` (hostname or ID) and `confirm` (its hostname). [A server's own files](/docs/guides/files#a-servers-own-files).
+- **A server's files.** `restore_server_files` and `undo_server_files_restore` take `host` (hostname or ID) and `confirm` (its hostname). If that server is lost, `restore_server_files` also takes `to_host` and `to_path` to restore one of its folders onto another server; `confirm` is then the other server's hostname, and `files_status` lists the servers that can take it ([The server is lost](/docs/guides/files#the-server-is-lost)). [A server's own files](/docs/guides/files#a-servers-own-files).
 - **Always refused.** `create_standby`, `rebuild_standby`, `move_database` and `fork_database`: a person compares the server's key in the dashboard or CLI. A destructive action with no backup yet (the agent can `run_backup` and retry). Where Proof runs is a dashboard setting agents can't change.
 - **Within a budget.** `create_cloud_server` runs on the owner's behalf, plus `create_app_database`, `cloud_firewall` and `clone_to_new_server` on servers created this way; everything else runs as the agent's person. [When Rowsafe refuses](/docs/guides/agent-autonomy#when-rowsafe-refuses).
 

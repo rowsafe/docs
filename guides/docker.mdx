@@ -354,6 +354,8 @@ docker compose pull rowsafe-agent && docker compose up -d rowsafe-agent
 
 Name the service: a plain `pull` and `up -d` can also upgrade and restart PostgreSQL. With an exact tag (`0.5.0-pg17`), change the version first. The **Agent updates** card on the server's page says when one is out.
 
+**An image you built yourself** doesn't follow our releases: `pull` and the dashboard's update button can't renew it. Build it again from the new release, then recreate the agent. If PostgreSQL runs as a user of its own, the published image from 0.11.1 works as it is ([Run as another user](#run-as-another-user)).
+
 ### Update the agent from the dashboard
 
 Optional, with the [container control service](#let-rowsafe-restart-the-container). Add one line and pull its newest image:
